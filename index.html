@@ -550,6 +550,79 @@
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
     }
 
+    /* SPI */
+    .spi-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 28px; align-items: stretch; }
+    .spi-copy { display: flex; flex-direction: column; }
+    .spi-copy > p { margin-bottom: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .spi-copy > p + p { margin-top: 12px; }
+    .spi-copy strong { color: var(--ink-soft); font-weight: 600; }
+    .spi-points { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .spi-points li {
+      display: flex; align-items: flex-start; gap: 10px; padding: 13px 15px;
+      border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+      color: var(--muted); font-size: 12.5px; line-height: 1.5;
+    }
+    .spi-points .icon { width: 16px; height: 16px; margin-top: 3px; color: var(--green); }
+    .spi-points strong { display: block; margin-bottom: 2px; color: var(--ink); font-size: 13px; }
+    .spi-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: auto; padding-top: 22px; }
+
+    .spi-console {
+      display: flex; flex-direction: column; overflow: hidden; margin: 0;
+      border: 1px solid #223127; border-radius: 18px; background: #0f1712;
+      box-shadow: 0 24px 48px -34px rgba(15, 23, 18, 0.6);
+    }
+    .spi-console-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 12px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      color: #b9c6bd; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .spi-console-dots { display: inline-flex; gap: 6px; }
+    .spi-console-dots span { width: 8px; height: 8px; border-radius: 50%; background: #2c3a31; }
+    .spi-console-dots span:first-child { background: #54c78b; }
+    .spi-console-body {
+      flex: 1; margin: 0; padding: 18px; overflow-x: auto;
+      color: #cfe0d5; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px; line-height: 1.9; tab-size: 2;
+    }
+    .spi-console-body .prompt { color: #54c78b; }
+    .spi-console-body .cmd { color: #eaf4ee; }
+    .spi-console-body .out { color: #94a89b; }
+    .spi-console-body .ok { color: #54c78b; }
+    .spi-console-body .cmt { color: #7d9286; }
+    .spi-console-foot {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .spi-console-foot .chip { border-color: rgba(255, 255, 255, 0.16); color: #b9c6bd; }
+
+    .spi-cheatsheet { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+    .spi-cmd-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+      padding: 9px 0; border-top: 1px solid var(--line); font-size: 12px;
+    }
+    .spi-cmd-row code {
+      flex: 0 1 auto; max-width: 100%; padding: 3px 7px; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 6px; background: var(--bg-soft);
+      color: var(--ink-soft); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px; white-space: nowrap; text-overflow: ellipsis;
+    }
+    .spi-cmd-row span { color: var(--muted); }
+    #spi .note p { color: #5c6b61; }
+    .spi-copy > p code, #spi .note code {
+      padding: 1px 5px; border: 1px solid var(--line); border-radius: 4px;
+      background: var(--bg); color: var(--ink-soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px;
+    }
+
+    @media (max-width: 900px) {
+      .spi-grid { grid-template-columns: 1fr; gap: 24px; }
+      .spi-cheatsheet { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .spi-points { grid-template-columns: 1fr; }
+      .spi-console-body { font-size: 11.5px; }
+    }
+
     /* ===== style95: DCS-inspired alternate interface ===== */
     html.style95 { background: #0a0a0a; scroll-padding-top: 58px; }
     body.style95 {
@@ -763,6 +836,44 @@
     body.style95 .advantage code {
       padding: 0 3px; border: 1px inset #3a3a3a; border-radius: 0; background: #0a0a0a;
       color: #a78bfa; font-size: 8px;
+    }
+    body.style95 .spi-copy > p { color: #a0a0a0; font-size: 10px; line-height: 1.55; }
+    body.style95 .spi-copy strong { color: #c0c0c0; }
+    body.style95 .spi-points { gap: 6px; margin-top: 10px; }
+    body.style95 .spi-points li {
+      padding: 7px 8px; border: 2px outset #3a3a3a; border-radius: 0;
+      background: #1a1a1a; color: #a0a0a0; font-size: 9px; line-height: 1.45;
+    }
+    body.style95 .spi-points .icon { width: 12px; height: 12px; color: #8b5cf6; }
+    body.style95 .spi-points strong { margin-bottom: 0; color: #a78bfa; font-size: 9.5px; }
+    body.style95 .spi-actions { padding-top: 10px; gap: 3px; }
+    body.style95 .spi-console {
+      border: 2px outset #3a3a3a; border-radius: 0; background: #0a0a0a; box-shadow: none;
+    }
+    body.style95 .spi-console-bar {
+      padding: 4px 6px; border-bottom: 2px solid #0a0a0a;
+      background: linear-gradient(180deg, #4a2c7a, #2d1b4e); color: #e0e0e0; font-size: 8.5px;
+    }
+    body.style95 .spi-console-dots span { border-radius: 0; background: #4a2c7a; }
+    body.style95 .spi-console-dots span:first-child { background: #a78bfa; }
+    body.style95 .spi-console-body { padding: 8px; color: #c8c8c8; font-size: 9.5px; line-height: 1.7; }
+    body.style95 .spi-console-body .prompt { color: #a78bfa; }
+    body.style95 .spi-console-body .cmd { color: #e0e0e0; }
+    body.style95 .spi-console-body .out { color: #a0a0a0; }
+    body.style95 .spi-console-body .ok { color: #a78bfa; }
+    body.style95 .spi-console-body .cmt { color: #8a8a8a; }
+    body.style95 .spi-console-foot { padding: 4px 6px; gap: 3px; }
+    body.style95 .spi-console-foot .chip { border-color: #4a2c7a; color: #a78bfa; font-size: 8px; }
+    body.style95 .spi-cmd-row { padding: 4px 0; border-top: 1px solid #3a3a3a; font-size: 9px; }
+    body.style95 .spi-cmd-row code {
+      padding: 0 4px; border: 1px inset #3a3a3a; border-radius: 0;
+      background: #0a0a0a; color: #a78bfa; font-size: 8.5px;
+    }
+    body.style95 .spi-cmd-row span { color: #a0a0a0; }
+    body.style95 #spi .note p { color: #a0a0a0; }
+    body.style95 .spi-copy > p code, body.style95 #spi .note code {
+      padding: 0 3px; border: 1px inset #3a3a3a; border-radius: 0;
+      background: #0a0a0a; color: #a78bfa; font-size: 8px;
     }
     body.style95 .req-card { padding: 10px; }
     body.style95 .req-card-head { gap: 7px; margin-bottom: 8px; }
@@ -1092,6 +1203,7 @@
 
       <nav class="desktop-nav" aria-label="Основная навигация">
         <a href="#features">Возможности</a>
+        <a href="#spi">SPI</a>
         <a href="#versions">Версии</a>
         <a href="#requirements">Требования</a>
         <a href="#gallery">Галерея</a>
@@ -1113,6 +1225,7 @@
 
     <div class="mobile-menu" id="mobileMenu" hidden>
       <a href="#features">Возможности <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a href="#spi">SPI <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       <a href="#versions">Версии <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       <a href="#requirements">Требования <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       <a href="#download">Скачать <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
@@ -1147,6 +1260,7 @@
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Бесплатно и открыто</li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Debian Stable</li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> KDE Plasma</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> SPI из коробки</li>
             </ul>
           </div>
 
@@ -1282,11 +1396,112 @@
       </div>
     </section>
 
+    <section class="section" id="spi">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">02 · SPI</span>
+            <h2>Пакеты — в один инструмент</h2>
+          </div>
+          <p>SPI (System Package Installer) уже входит в Runget. APT, DNF, AUR, Flatpak, .deb, .rpm и архивы — одной командой, без ручной настройки репозиториев.</p>
+        </div>
+
+        <div class="spi-grid">
+          <div class="spi-copy">
+            <p><strong>SPI</strong> — встроенный в Runget установщик пакетов с единым интерфейсом. Системный APT, репозиторий SPI, контейнеры Fedora и Arch, Flatpak или локальный файл — всё через одну команду <code>spi</code>. Не нужно помнить флаги разных менеджеров: команды устроены одинаково.</p>
+            <p>Версия 3.0.2 — форк оригинального SPI с исправленными ошибками, проверкой скачиваемых пакетов и тестами на Debian 13 (trixie).</p>
+            <ul class="spi-points">
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-package"/></svg>
+                <span><strong>APT и репозиторий SPI</strong>Готовые .deb в пару команд</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>
+                <span><strong>Fedora и Arch</strong>DNF и AUR через distrobox</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>
+                <span><strong>Flatpak и архивы</strong>Плюс локальные .deb и .rpm</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg>
+                <span><strong>Драйверы</strong>NVIDIA, AMD, Wi-Fi и звук</span>
+              </li>
+            </ul>
+            <div class="spi-actions">
+              <a class="btn btn-primary" href="https://github.com/runget/spi" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+                Исходный код
+              </a>
+              <a class="btn btn-secondary" href="https://github.com/runget/spi/releases/latest" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                Скачать .deb
+              </a>
+            </div>
+          </div>
+
+          <figure class="spi-console">
+            <div class="spi-console-bar">
+              <span class="spi-console-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span>spi · v3.0.2</span>
+            </div>
+            <pre class="spi-console-body"><code><span class="prompt">$</span> <span class="cmd">spi search chrome</span>
+<span class="out">[APT] ...</span>
+<span class="out">[SPI] chrome — Google LLC</span>
+
+<span class="prompt">$</span> <span class="cmd">sudo spi install --spi chrome</span>
+<span class="ok">✅ Пакет успешно установлен.</span>
+
+<span class="prompt">$</span> <span class="cmd">spi install --yum htop</span>          <span class="cmt"># Fedora</span>
+<span class="prompt">$</span> <span class="cmd">spi install --flatpak org.gimp.GIMP</span>
+<span class="prompt">$</span> <span class="cmd">spi install --driver nvidia</span>
+<span class="prompt">$</span> <span class="cmd">spi list games</span></code></pre>
+            <figcaption class="spi-console-foot">
+              <span class="chip">APT</span>
+              <span class="chip">SPI</span>
+              <span class="chip">DNF</span>
+              <span class="chip">AUR</span>
+              <span class="chip">Flatpak</span>
+              <span class="chip">.deb / .rpm</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <details class="eula">
+          <summary>
+            Шпаргалка по командам SPI
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </summary>
+          <div class="eula-body">
+            <div class="spi-cheatsheet">
+              <div class="spi-cmd-row"><code>sudo spi install --apt &lt;пакет&gt;</code><span>Установка через APT</span></div>
+              <div class="spi-cmd-row"><code>sudo spi install --spi &lt;пакет&gt;</code><span>Из репозитория SPI</span></div>
+              <div class="spi-cmd-row"><code>spi install --yum &lt;пакет&gt;</code><span>Контейнер Fedora (DNF)</span></div>
+              <div class="spi-cmd-row"><code>spi install --aur &lt;пакет&gt;</code><span>Архив AUR</span></div>
+              <div class="spi-cmd-row"><code>spi install --flatpak &lt;ID&gt;</code><span>Приложение Flatpak</span></div>
+              <div class="spi-cmd-row"><code>sudo spi install --deb &lt;файл&gt;</code><span>Локальный .deb</span></div>
+              <div class="spi-cmd-row"><code>sudo spi install --archive &lt;файл&gt;</code><span>Архив с init.conf</span></div>
+              <div class="spi-cmd-row"><code>sudo spi install --driver nvidia</code><span>Установка драйверов</span></div>
+              <div class="spi-cmd-row"><code>spi search &lt;запрос&gt;</code><span>Поиск по всем источникам</span></div>
+              <div class="spi-cmd-row"><code>spi list [категория]</code><span>Список пакетов SPI</span></div>
+              <div class="spi-cmd-row"><code>sudo spi repo-update</code><span>Обновить список пакетов</span></div>
+              <div class="spi-cmd-row"><code>sudo spi update</code><span>Обновить систему</span></div>
+            </div>
+          </div>
+        </details>
+
+        <div class="note">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+          <p><strong>SPI уже установлен в Runget</strong> — команда <code>spi</code> доступна сразу. На других Debian-системах достаточно поставить пакет <code>spi_v3.0.2.deb</code> из релиза на GitHub. Лицензия GPL-3.0.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section section--soft" id="versions">
       <div class="container">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">02 · Версии</span>
+            <span class="section-kicker">03 · Версии</span>
             <h2>Одна система — разные задачи</h2>
           </div>
           <p>Стабильная сборка для повседневной работы, экспериментальные редакции и отдельное ядро для серверов.</p>
@@ -1611,7 +1826,7 @@
       <div class="container">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">03 · Основа</span>
+            <span class="section-kicker">04 · Основа</span>
             <h2>Сильные стороны Debian</h2>
           </div>
           <p>Runget наследует проверенную базу Debian и добавляет совместимость, восстановление систем и собственные утилиты.</p>
@@ -1657,7 +1872,7 @@
       <div class="container">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">04 · Требования</span>
+            <span class="section-kicker">05 · Требования</span>
             <h2>Разумный минимум</h2>
           </div>
           <p>Runget оптимизирован для широкого спектра оборудования — от старых компьютеров до современных станций и серверов.</p>
@@ -1720,12 +1935,17 @@
       <div class="container">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">05 · Новости</span>
+            <span class="section-kicker">06 · Новости</span>
             <h2>Что происходит в Runget</h2>
           </div>
           <p>Релизы, эксперименты и заметки команды. Все обновления также публикуются в Telegram-канале.</p>
         </div>
         <div class="news-list">
+          <a class="news-item news-item--link" href="#spi">
+            <span class="news-date">28.11.2026</span>
+            <div><h3>SPI 3.0.2 — обновлённый установщик пакетов уже в Runget</h3><p>Единый интерфейс для APT, DNF, AUR, Flatpak, .deb и архивов. Исправлены ошибки версии 2.0, добавлены проверки загрузок и тесты на Debian 13.</p></div>
+            <svg class="news-arrow icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
           <a class="news-item news-item--link" href="#runget2">
             <span class="news-date"><span class="dot"></span> Анонс</span>
             <div><h3>Runget 2.0 Big Brain — следующее поколение системы</h3><p>Улучшенная стабильность, Secure Boot, TPM 2.0 и новый установщик. Проект в разработке.</p></div>
@@ -1784,7 +2004,7 @@
       <div class="container">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">06 · Устройства</span>
+            <span class="section-kicker">07 · Устройства</span>
             <h2>Runget на любом устройстве</h2>
           </div>
           <p>Универсальная система для компьютеров, ноутбуков, серверов и экспериментальных платформ.</p>
@@ -1842,7 +2062,7 @@
       <div class="container">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">07 · Загрузка</span>
+            <span class="section-kicker">08 · Загрузка</span>
             <h2>Скачать Runget</h2>
           </div>
           <p>Выберите сборку под свои задачи. Все образы бесплатны, исходный код открыт.</p>
@@ -1912,7 +2132,7 @@
       <div class="container">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">08 · Галерея</span>
+            <span class="section-kicker">09 · Галерея</span>
             <h2>Галерея Runget</h2>
           </div>
           <p>Раздел временно недоступен.</p>
@@ -1952,6 +2172,7 @@
           <h3>Продукт</h3>
           <ul>
             <li><a href="#features">Возможности</a></li>
+            <li><a href="#spi">SPI</a></li>
             <li><a href="#versions">Версии</a></li>
             <li><a href="#download">Скачать</a></li>
             <li><a href="#requirements">Требования</a></li>
@@ -1974,6 +2195,7 @@
           <h3>Проект</h3>
           <ul>
             <li><a href="https://github.com/Kolyadual/Runget-next_generating_operating_system" target="_blank" rel="noopener">Исходный код</a></li>
+            <li><a href="https://github.com/runget/spi" target="_blank" rel="noopener">SPI на GitHub</a></li>
             <li><a href="https://github.com/Kolyadual/Andryemu" target="_blank" rel="noopener">Andryemu</a></li>
             <li><a href="https://www.debian.org" target="_blank" rel="noopener">Debian</a></li>
             <li><a href="https://www.winehq.org" target="_blank" rel="noopener">Wine</a></li>
@@ -2469,7 +2691,7 @@
       }
 
       var navLinks = Array.prototype.slice.call(document.querySelectorAll(".desktop-nav a"));
-      var navSections = ["features", "versions", "requirements", "download", "gallery"].map(function (id) {
+      var navSections = ["features", "spi", "versions", "requirements", "download", "gallery"].map(function (id) {
         return document.getElementById(id);
       }).filter(Boolean);
       var navTicking = false;
